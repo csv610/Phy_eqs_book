@@ -67,11 +67,11 @@ Note the reversal of $n_1$ and $n_2$ in the numerator of $r_p$ compared to $r_s$
 
 \textbf{Step 5: Brewster's angle and limiting cases.}
 
-Setting $r_p = 0$ gives $n_2\cos\theta_i = n_1\cos\theta_t$. Combining with Snell's law $n_1\sin\theta_i = n_2\sin\theta_t$ and using $\cos\theta_t = \sqrt{1 - \sin^2\theta_t}$, one obtains $\tan\theta_B = n_2/n_1$. At normal incidence ($\theta_i = 0$), both polarizations give the same result: $r = (n_1 - n_2)/(n_1 + n_2)$ and $t = 2n_1/(n_1 + n_2)$. The reflectance is $R = |r|^2$ and the transmittance includes the factor $n_2\cos\theta_t/(n_1\cos\theta_i)$ to ensure energy conservation.
+Setting $r_p = 0$ gives $n_2\cos\theta_i = n_1\cos\theta_t$. Combining with Snell's law $n_1\sin\theta_i = n_2\sin\theta_t$ and using $\cos\theta_t = \sqrt{1 - \sin^2\theta_t}$, one obtains $\tan\theta_B = n_2/n_1$. At normal incidence, both polarizations give the same reflectance and transmittance. With the $p$-polarization basis used above, $r_s=(n_1-n_2)/(n_1+n_2)$ while $r_p=(n_2-n_1)/(n_1+n_2)$; this sign difference is a basis-orientation convention and does not affect $R=|r|^2$. The transmittance includes the factor $n_2\cos\theta_t/(n_1\cos\theta_i)$ to ensure energy conservation.
 
 \section*{Characteristics of the Equation}
 
-The Fresnel equations have several important features. At normal incidence ($\theta_i = 0$), $r_s = r_p$ and the polarization dependence vanishes: $r = (n_1 - n_2)/(n_1 + n_2)$. At Brewster's angle, $r_p = 0$ but $r_s \neq 0$, so reflected light is completely $s$-polarized. For total internal reflection, $|r_s| = |r_p| = 1$ but the reflected wave acquires a polarization-dependent phase shift. The reflectance is $R = |r|^2$ and the transmittance involves a factor of $n_2\cos\theta_t/(n_1\cos\theta_i)$ to account for the different wave impedances and beam cross-sections in the two media.
+The Fresnel equations have several important features. At normal incidence, $|r_s|=|r_p|$ and the polarization dependence of measurable quantities vanishes; the relative amplitude sign depends on the chosen polarization basis. At Brewster's angle, $r_p=0$ but $r_s\neq0$, so reflected light is completely $s$-polarized. For total internal reflection, $|r_s|=|r_p|=1$ but the reflected wave acquires a polarization-dependent phase shift. The transmittance includes a factor of $n_2\cos\theta_t/(n_1\cos\theta_i)$ to account for the different wave impedances and beam cross-sections in the two media.
 \section*{Solution Methods}
 
 \textbf{Direct calculation:} Apply the Fresnel equations with Snell's law to find $r$ and $t$ for given $\theta_i$, $n_1$, $n_2$. \textbf{Transfer matrix method:} For multilayer films, represent each layer as a $2\times 2$ matrix and multiply to find the overall reflection and transmission. \textbf{Numerical computation:} For complex refractive indices (absorbing media), compute the Fresnel coefficients using complex arithmetic. \textbf{Ellipsometric fitting:} Measure the ratio $r_p/r_s$ (the ellipsometric ratio) and fit to determine film thickness and optical constants.
@@ -142,4 +142,3 @@ A: Metals have complex refractive indices ($\tilde{n} = n + ik$) due to free ele
 \item Born, M. and Wolf, E., \textit{Principles of Optics}, 7th ed. (Cambridge University Press, 1999), Chapter 3.
 \item Fresnel, A.J., ``M\'emoire sur la loi des modifications que la r\'eflexion imprime \`a la lumi\`ere polaris\'ee,'' in \textit{ OEuvres compl\`etes} (Impr.\ imp\'eriale, 1866), Vol.\ 1.
 \end{enumerate}
-

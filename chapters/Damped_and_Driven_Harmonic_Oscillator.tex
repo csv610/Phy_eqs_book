@@ -84,9 +84,9 @@ The magnitude of $\tilde{X}$ gives the amplitude:
 \begin{equation}
 A(\omega) = \frac{F_0}{\sqrt{(k - m\omega^2)^2 + (c\omega)^2}}
 \end{equation}
-The phase lag is:
+The phase lag, with the correct quadrant selected, is:
 \begin{equation}
-\phi(\omega) = \arctan\frac{c\omega}{k - m\omega^2}
+\phi(\omega) = \operatorname{atan2}\!\left(c\omega,\,k-m\omega^2\right)
 \end{equation}
 
 \textbf{Step 6: Find the resonance frequency.}
@@ -173,4 +173,3 @@ A: The quality factor $Q = f_0/\Delta f$, where $\Delta f$ is the full width at 
 \item Strogatz, S.H., \textit{Nonlinear Dynamics and Chaos}, 3rd ed. (CRC Press, 2024), Chapter 5.
 \item Cromer, A., \textit{Theoretical Mechanics} (Brooks/Cole, 1994), Chapter 15.
 \end{enumerate}
-

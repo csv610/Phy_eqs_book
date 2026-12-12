@@ -13,7 +13,7 @@ d\mathbf{B} = \frac{\mu_0}{4\pi}\frac{I\,d\mathbf{l}\times\hat{\mathbf{r}}}{r^2}
 
 \section*{Fundamental Equations Used}
 
-The derivation starts from Ampère's force law describing the force between two current-carrying wire elements.
+The magnetostatic law is an empirical consequence of Maxwell's equations (and can equivalently be obtained from the Coulomb-gauge vector potential). Ampère's force law is used below only as a physical check, because a force between two differential current elements does not uniquely define a field vector.
 
 \section*{Assumptions}
 
@@ -25,24 +25,24 @@ The derivation starts from Ampère's force law describing the force between two 
 
 \section*{Mathematical Derivation}
 
-\textbf{Step 1: Start from the force between two current elements.}
+\textbf{Step 1: Define the magnetostatic vector potential.}
 
-Consider two infinitesimal current elements $I_1\,d\mathbf{l}_1$ and $I_2\,d\mathbf{l}_2$ separated by a displacement vector $\mathbf{r}$. Experimentally (Ampère's force law), the force between them is:
+For a steady localized current distribution, the Coulomb-gauge vector potential is
 \begin{equation}
-d\mathbf{F}_{12} = \frac{\mu_0}{4\pi}\frac{I_1 I_2}{r^3}\left(d\mathbf{l}_1\cdot d\mathbf{l}_2\right)\mathbf{r} - \frac{\mu_0}{4\pi}\frac{I_1 I_2}{r^3}\left(d\mathbf{l}_1\cdot\mathbf{r}\right)d\mathbf{l}_2
+\mathbf{A}(\mathbf r)=\frac{\mu_0}{4\pi}\int\frac{\mathbf J(\mathbf r')}{|\mathbf r-\mathbf r'|}\,d^3r'.
 \end{equation}
-The magnetic field $d\mathbf{B}_1$ produced by element 1 is defined as the force per unit current on element 2 divided by $I_2\,d\mathbf{l}_2$:
+For a thin wire, $\mathbf J\,d^3r'=I\,d\mathbf l'$, so:
 \begin{equation}
-d\mathbf{F}_{12} = I_2\,d\mathbf{l}_2 \times d\mathbf{B}_1
+\mathbf{A}(\mathbf r)=\frac{\mu_0 I}{4\pi}\int\frac{d\mathbf l'}{|\mathbf r-\mathbf r'|}.
 \end{equation}
 
-\textbf{Step 2: Extract the magnetic field from the force law.}
+\textbf{Step 2: Take the curl.}
 
-From the force law, the field produced by current element $I_1\,d\mathbf{l}_1$ at a point displaced by $\mathbf{r}$ is identified as:
+Using $\mathbf B=\nabla\times\mathbf A$ and differentiating with respect to the field point gives:
 \begin{equation}
-d\mathbf{B} = \frac{\mu_0}{4\pi}\frac{I_1\,d\mathbf{l}_1 \times \hat{\mathbf{r}}}{r^2}
+d\mathbf{B} = \frac{\mu_0}{4\pi}\frac{I\,d\mathbf{l}' \times \hat{\mathbf{R}}}{R^2},
 \end{equation}
-This is the Biot--Savart law. The cross-product ensures that $\mathbf{B}$ is perpendicular to both the current element and the displacement, consistent with the observed circular field lines around a wire.
+where $\mathbf R=\mathbf r-\mathbf r'$. Integrating gives the Biot--Savart law. The Lorentz force $I\,d\mathbf l\times\mathbf B$ then provides the independent force check.
 
 \textbf{Step 3: Verify compatibility with Ampère's circuital law.}
 
@@ -135,4 +135,3 @@ A: Yes, with care. A single point charge $q$ moving with velocity $\mathbf{v}$ i
 \item Biot, J.B. and Savart, F., ``Mémoire sur l'action que le courant électrique exerce sur l'aiguille magnétique,'' \textit{Annales de Chimie et de Physique} \textbf{15}, 222--233 (1820).
 \item Zangwill, A., \textit{Modern Electrodynamics} (Cambridge University Press, 2013), Chapter 19.
 \end{enumerate}
-

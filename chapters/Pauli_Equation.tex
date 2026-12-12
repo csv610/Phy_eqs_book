@@ -2,13 +2,13 @@
 
 \section*{Introduction}
 
-The Pauli equation, formulated by Wolfgang Pauli in 1927, is the non-relativistic wave equation for a spin-1/2 particle (such as an electron) in an electromagnetic field. It extends the Schrödinger equation by incorporating the electron's spin degree of freedom and its interaction with the magnetic field through the Pauli spin matrices. The equation provides a correct non-relativistic description of spin-orbit coupling, the Zeeman effect, and the anomalous magnetic moment, and it serves as the bridge between the non-relativistic Schrödinger theory and the fully relativistic Dirac equation.
+The Pauli equation, formulated by Wolfgang Pauli in 1927, is the non-relativistic wave equation for a spin-1/2 particle (such as an electron) in an electromagnetic field. It extends the Schrödinger equation by incorporating spin and its interaction with the magnetic field through the Pauli matrices. It describes the Zeeman effect and is the leading non-relativistic limit of the Dirac equation. Spin-orbit coupling and the anomalous magnetic moment require higher-order relativistic/QED corrections.
 
 The Pauli equation adds a magnetic interaction term $-\boldsymbol{\mu}\cdot\mathbf{B}$ to the Hamiltonian, where the magnetic moment $\boldsymbol{\mu} = -g_{s}\mu_{B}\boldsymbol{\sigma}/2$ is proportional to the Pauli matrices $\boldsymbol{\sigma} = (\sigma_{x}, \sigma_{y}, \sigma_{z})$. The spin matrices act on a two-component spinor $\psi = (\psi_{\uparrow}, \psi_{\downarrow})^{T}$, and the equation accounts for the fact that the electron has an intrinsic magnetic moment that interacts with magnetic fields, producing the Zeeman splitting of spectral lines.
 
 
 \begin{equation}
-\boxed{\; i\hbar\frac{\partial\psi}{\partial t} = \left[\frac{1}{2m}\left(-i\hbar\nabla - e\mathbf{A}\right)^{2} + e\varphi - \frac{g_{s}\mu_{B}}{2}\boldsymbol{\sigma}\cdot\mathbf{B}\right]\psi\;}
+\boxed{\; i\hbar\frac{\partial\psi}{\partial t} = \left[\frac{1}{2m}\left(-i\hbar\nabla + e\mathbf{A}\right)^{2} + e\varphi - \frac{g_{s}\mu_{B}}{2}\boldsymbol{\sigma}\cdot\mathbf{B}\right]\psi\;}
 \label{eq:pauli}
 \end{equation}
 
@@ -26,10 +26,10 @@ The derivation starts from the non-relativistic Schr\"odinger equation with mini
 
 \section*{Assumptions}
 
-\textbf{Assumptions:} The electron is non-relativistic ($v \ll c$); the spin--orbit coupling is treated as a perturbation; $g_{s} \approx 2$.
+\textbf{Assumptions:} The electron is non-relativistic ($v \ll c$); the electromagnetic fields are prescribed; $g_{s} \approx 2$ at leading order.
 
 
-\textbf{Limitations:} Does not predict spin-orbit coupling from first principles (this comes from the Dirac equation); does not account for relativistic effects; requires $g_{s}$ as an input.
+\textbf{Limitations:} The displayed equation does not derive spin-orbit coupling or the anomalous magnetic moment from first principles; those require the Dirac equation and, for the anomaly, QED. Relativistic corrections are omitted, and $g_s$ is an input parameter here.
 
 
 \section*{Mathematical Derivation}
@@ -40,7 +40,7 @@ The Schr\"odinger equation for a particle of charge $q = -e$ in an electromagnet
 \begin{equation}
 i\hbar\frac{\partial\psi}{\partial t} = \left[\frac{1}{2m}\bigl(-i\hbar\nabla + e\mathbf{A}\bigr)^{2} + e\varphi\right]\psi.
 \end{equation}
-This equation describes a spinless particle and does not account for the magnetic moment of the electron.
+This equation describes a spinless particle and does not account for the intrinsic magnetic moment of the electron.
 
 \textbf{Step 2: Expand the kinetic energy operator.}
 
@@ -53,9 +53,9 @@ In the Coulomb gauge ($\nabla\cdot\mathbf{A} = 0$), this becomes:
 -\hbar^{2}\nabla^{2} + ie\hbar\,\mathbf{A}\cdot\nabla + e^{2}A^{2}.
 \end{equation}
 
-\textbf{Step 3: Introduce the spin interaction by analogy with classical magnetic moment.}
+\textbf{Step 3: Add the leading spin interaction.}
 
-A classical magnetic dipole $\boldsymbol{\mu}$ in a field $\mathbf{B}$ has energy $-\boldsymbol{\mu}\cdot\mathbf{B}$. The electron's magnetic moment is $\boldsymbol{\mu} = -g_s \mu_B \boldsymbol{\sigma}/2$, where $\mu_B = e\hbar/2m$ is the Bohr magneton and $g_s \approx 2$. We postulate that this interaction appears as an additional term in the Hamiltonian:
+A classical magnetic dipole $\boldsymbol{\mu}$ in a field $\mathbf{B}$ has energy $-\boldsymbol{\mu}\cdot\mathbf{B}$. The electron's magnetic moment is $\boldsymbol{\mu} = -g_s \mu_B \boldsymbol{\sigma}/2$, where $\mu_B = e\hbar/2m$ is the Bohr magneton and $g_s \approx 2$. At the Pauli level this interaction is added as the leading non-relativistic spin term; a systematic derivation comes from the non-relativistic limit of the Dirac equation:
 \begin{equation}
 H_{\text{spin}} = -\boldsymbol{\mu}\cdot\mathbf{B} = \frac{g_s \mu_B}{2}\,\boldsymbol{\sigma}\cdot\mathbf{B}.
 \end{equation}
@@ -76,7 +76,7 @@ and the Pauli matrices $\boldsymbol{\sigma} = (\sigma_x, \sigma_y, \sigma_z)$ ac
 
 Applying $H$ to $\psi$:
 \begin{equation}
-\boxed{\;i\hbar\frac{\partial\psi}{\partial t} = \left[\frac{1}{2m}\bigl(-i\hbar\nabla - e\mathbf{A}\bigr)^{2} + e\varphi - \frac{g_s\mu_B}{2}\,\boldsymbol{\sigma}\cdot\mathbf{B}\right]\psi.\;}
+\boxed{\;i\hbar\frac{\partial\psi}{\partial t} = \left[\frac{1}{2m}\bigl(-i\hbar\nabla + e\mathbf{A}\bigr)^{2} + e\varphi - \frac{g_s\mu_B}{2}\,\boldsymbol{\sigma}\cdot\mathbf{B}\right]\psi.\;}
 \end{equation}
 This is the Pauli equation. For $\mathbf{B} = B\hat{z}$, the spinor components decouple and the energy eigenvalues are:
 \begin{equation}
@@ -165,4 +165,3 @@ The Dirac equation is fully relativistic and predicts spin as a consequence of c
 \item Shankar, R., \textit{Principles of Quantum Mechanics}, 2nd ed. (Springer, 2011), Chapter 16.
 \item Pauli, W., ``Zur Quantenmechanik des magnetischen Elektrons,'' \textit{Zeitschrift f\"ur Physik} \textbf{43}, 601--623 (1927).
 \end{enumerate}
-

@@ -2,7 +2,7 @@
 
 \section*{Introduction}
 
-The Friedmann equation is $(\dot{a}/a)^2 = (8\pi G/3)\rho - k/a^2 + \Lambda/3$. Here $a(t)$ is the scale factor (normalized to $a = 1$ today), $\dot{a}/a = H$ is the Hubble parameter, $\rho$ is the total energy density (matter, radiation, and any other components), $k$ is the spatial curvature constant ($k = +1, 0, -1$ for closed, flat, and open universes), and $\Lambda$ is the cosmological constant (dark energy). The critical density $\rho_c = 3H^2/(8\pi G)$ determines the geometry: if $\rho = \rho_c$, the universe is flat ($k = 0$); if $\rho > \rho_c$, it is closed; if $\rho < \rho_c$, it is open. The density parameter $\Omega = \rho/\rho_c$ provides a dimensionless measure of how close the universe is to flat.
+The Friedmann equation is $(\dot{a}/a)^2 = (8\pi G/3)\rho - kc^2/a^2 + \Lambda c^2/3$. Here $a(t)$ is the scale factor (normalized to $a=1$ today), $H=\dot a/a$ is the Hubble parameter, and $\rho$ is the mass-equivalent energy density (matter, radiation, and other components). The curvature index is $k=+1,0,-1$ for closed, flat, and open spatial geometry. The critical density $\rho_c=3H^2/(8\pi G)$ is defined by the expansion rate; the curvature relation also depends on $\Lambda$ and the other energy components, not on $\rho$ alone.
 
 
 \[
@@ -37,25 +37,13 @@ The Einstein field equations are $G_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G\,T_{\
 
 \textbf{Step 3: Compute the 00-component.}
 
-The time--time component of the Einstein tensor for the FLRW metric is
+Using the standard FLRW $00$ equation (with $\rho$ interpreted as mass-equivalent energy density) gives:
 \begin{align}
-G_{00} = \frac{3}{a^2}\left(\frac{\dot{a}^2}{c^2} + \frac{kc^2}{a^2}\right) \cdot c^2 = 3\left(\frac{\dot{a}^2}{a^2} + \frac{k}{a^2}\right).
-\end{align}
-Wait, let us be more careful. With $g_{00} = -1$, the 00-component gives:
-\begin{align}
-G^0_{\ 0} = -\frac{3}{c^2}\frac{\dot{a}^2 + kc^2/a^2}{a^2}\cdot a^2 \cdot c^2 = -3\left(\frac{\dot{a}}{a}\right)^2\frac{1}{c^2} - \frac{3k}{a^2}\cdot\frac{1}{c^2}\cdot c^2.
-\end{align}
-The $00$-component of the Einstein field equation $G_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G\,T_{\mu\nu}/c^2$ gives:
-\begin{align}
-3\left(\frac{\dot{a}}{a}\right)^2 + \frac{3kc^2}{a^2} - \Lambda c^2 = \frac{8\pi G\rho c^2}{c^2} \cdot c^2 = 8\pi G\rho.
-\end{align}
-Wait, we should be more precise. Let us work in units where $c = 1$ and restore at the end. The 00-Einstein equation gives
-\begin{align}
-3\frac{\dot{a}^2 + k}{a^2} - \Lambda = 8\pi G\rho.
+3\left[H^2+\frac{kc^2}{a^2}\right] = 8\pi G\rho + \Lambda c^2.
 \end{align}
 Rearranging:
 \begin{align}
-\left(\frac{\dot{a}}{a}\right)^2 = \frac{8\pi G}{3}\rho - \frac{k}{a^2} + \frac{\Lambda}{3}.
+\left(\frac{\dot{a}}{a}\right)^2 = \frac{8\pi G}{3}\rho - \frac{kc^2}{a^2} + \frac{\Lambda c^2}{3}.
 \end{align}
 
 \textbf{Step 4: Physical interpretation of each term.}
@@ -64,15 +52,15 @@ The left side, $H^2 = (\dot{a}/a)^2$, is the squared expansion rate. On the righ
 
 \textbf{Step 5: Critical density and the density parameter.}
 
-Setting $\dot{a} = 0$ (a momentarily static universe) and $\Lambda = 0$ gives the critical density:
+The critical density associated with the instantaneous expansion rate is defined by:
 \begin{align}
 \rho_c = \frac{3H^2}{8\pi G}.
 \end{align}
 Defining the density parameter $\Omega = \rho/\rho_c$, we can rewrite the Friedmann equation as
 \begin{align}
-\frac{k}{a^2 H^2} = \Omega - 1.
+\frac{k c^2}{a^2 H^2} = \Omega - 1
 \end{align}
-Thus $\Omega = 1$ implies $k = 0$ (flat), $\Omega > 1$ implies $k = +1$ (closed), and $\Omega < 1$ implies $k = -1$ (open). Current observations give $\Omega_{\text{total}} = 1.0007 \pm 0.0019$, consistent with a flat universe.
+where $\Omega=\rho/\rho_c$ excludes the cosmological-constant term. If one defines $\Omega_{\rm total}$ to include matter, radiation, and dark energy, then $\Omega_{\rm total}=1$ corresponds to spatial flatness. Current observations are consistent with this relation.
 
 \section*{Characteristics of the Equation}
 
@@ -147,4 +135,3 @@ A: With the observed values ($\Omega_\Lambda \approx 0.7$, $\Omega_m \approx 0.3
 \item Friedmann, A., ``\"Uber die M\"oglichkeit einer Welt mit konstanter negativer Kr\"ummung des Raumes,'' \textit{Zeitschrift f\"ur Physik} \textbf{21}, 326--332 (1924).
 \item Planck Collaboration, ``Planck 2018 results. X. Constraints on inflation,'' \textit{Astronomy \& Astrophysics} \textbf{641}, A10 (2020).
 \end{enumerate}
-

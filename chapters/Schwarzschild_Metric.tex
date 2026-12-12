@@ -42,18 +42,18 @@ R_{\theta\theta} &= 1 - \frac{1}{B} + \frac{r}{2B}\left(\frac{A'}{A} - \frac{B'}
 
 \textbf{Step 3: Solve the system of ODEs.}
 
-From $R_{tt}/A + R_{rr}/B = 0$, one obtains $(A'B + AB')/(AB) = A'/A - B'/B$, which simplifies to $A'B/AB + B'/B = A'/A$. This implies $A' B' = 0$ in combination with the other equations. A cleaner approach: adding $R_{tt}/A$ and $R_{rr}/B$ gives $(A'B + AB')/(rAB) = 0$, hence $A(r)B(r) = \text{const}$. Asymptotic flatness ($r\to\infty$: $A\to 1$, $B\to 1$) fixes the constant to 1:
+An appropriate linear combination of the vacuum equations gives $(A B)'=0$, hence $A(r)B(r)=\text{const}$. Asymptotic flatness ($r\to\infty$: $A\to1$, $B\to1$) fixes the constant to 1:
 \begin{equation}
 B(r) = \frac{1}{A(r)}.
 \end{equation}
 
 \textbf{Step 4: Substitute and solve for $A(r)$.}
 
-Substituting $B = 1/A$ into $R_{\theta\theta} = 0$:
+Substituting $B=1/A$ into the remaining independent vacuum equation gives:
 \begin{equation}
-1 - A + \frac{r}{2}\left(A' \cdot \frac{1}{A}\cdot A + 0\right) \cdot \frac{1}{A} \;\longrightarrow\; 1 - A + rA' = 0.
+ rA' + A - 1 = 0.
 \end{equation}
-(Working more carefully with the substitution $B = 1/A$ and the original $R_{\theta\theta}$ equation.) This ODE has the solution:
+This ODE has the solution:
 \begin{equation}
 A(r) = 1 - \frac{2GM}{c^2\,r},
 \end{equation}
@@ -143,4 +143,3 @@ A: Approximately yes. The Sun is nearly spherical and slowly rotating, so the Sc
 \item Carroll, S.M., \textit{Spacetime and Geometry: An Introduction to General Relativity} (Cambridge University Press, 2019), Chapter 5.
 \item Weinberg, S., \textit{Gravitation and Cosmology} (Wiley, 1972), Chapter 8.
 \end{enumerate}
-

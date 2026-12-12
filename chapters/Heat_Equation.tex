@@ -39,23 +39,23 @@ Apply energy conservation to a small volume element $dV$. The rate of energy lea
 \end{align}
 If there are no internal heat sources, the rate of temperature change is related to the net outflow of heat by
 \begin{align}
-\rho c_p \frac{\partial u}{\partial t} = -\nabla\cdot\mathbf{q},
+\rho c \frac{\partial u}{\partial t} = -\nabla\cdot\mathbf{q},
 \end{align}
-where $\rho$ is the density (kg/m$^3$) and $c_p$ is the specific heat capacity at constant pressure (J/(kg$\cdot$K)). The product $\rho c_p$ is the volumetric heat capacity.
+where $\rho$ is the density (kg/m$^3$) and $c$ is the appropriate specific heat capacity (often $c_p$ for a fluid at constant pressure, or the solid heat capacity in a constrained solid). The product $\rho c$ is the volumetric heat capacity.
 
 \textbf{Step 3: Combine to obtain the heat equation.}
 
 Substituting Fourier's law into the energy conservation equation:
 \begin{align}
-\rho c_p\frac{\partial u}{\partial t} = -\nabla\cdot(-k\,\nabla u) = k\,\nabla^2 u,
+\rho c\frac{\partial u}{\partial t} = -\nabla\cdot(-k\,\nabla u) = k\,\nabla^2 u,
 \end{align}
-where we have used the fact that $k$ is spatially uniform. Dividing both sides by $\rho c_p$:
+where we have used the fact that $k$ is spatially uniform. Dividing both sides by $\rho c$:
 \begin{align}
 \boxed{\frac{\partial u}{\partial t} = \alpha\,\nabla^2 u,}
 \end{align}
 where the thermal diffusivity is defined as
 \begin{align}
-\alpha = \frac{k}{\rho c_p} \qquad (\text{m}^2/\text{s}).
+\alpha = \frac{k}{\rho c} \qquad (\text{m}^2/\text{s}).
 \end{align}
 
 \textbf{Step 4: 1D form and the fundamental solution.}
@@ -143,4 +143,3 @@ A: Yes. The Boltzmann transport equation, when applied to phonons (lattice vibra
 \item Fourier, J.B.J., \textit{Th\'eorie analytique de la chaleur} (Firmin Didot, Paris, 1822), Chapters I--II.
 \item\"Ozisik, M.N., \textit{Heat Conduction}, 2nd ed. (Wiley, 1993), Chapter 1.
 \end{enumerate}
-

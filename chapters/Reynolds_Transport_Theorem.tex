@@ -6,7 +6,7 @@ In fluid mechanics, we face a choice: follow individual fluid parcels (Lagrangia
 
 
 \begin{equation}
-\frac{d}{dt}\int_{CV} \rho\phi\, dV = \int_{CV} \frac{\partial(\rho\phi)}{\partial t}\, dV + \int_{CS} \rho\phi\,\mathbf{v}\cdot\hat{\mathbf{n}}\, dA
+\frac{d}{dt}\int_{CV(t)} \rho\phi\, dV = \int_{CV(t)} \frac{\partial(\rho\phi)}{\partial t}\, dV + \int_{CS(t)} \rho\phi\,(\mathbf{v}-\mathbf{w})\cdot\hat{\mathbf{n}}\, dA
 \end{equation}
 
 \section*{Fundamental Equations Used}
@@ -41,9 +41,9 @@ where $\hat{\mathbf{n}}$ is the outward normal to the boundary and $\mathbf{w}\c
 
 \textbf{Step 3: Relate boundary velocity to fluid velocity.}
 
-If the control volume moves with the fluid ($\mathbf{w} = \mathbf{v}$, the Lagrangian case), the surface integral represents the flux of $\phi$ carried by the fluid across the moving boundary. More generally, if $\mathbf{w}$ differs from $\mathbf{v}$, we decompose:
+The amount of fluid crossing the moving boundary is governed by the relative velocity $\mathbf{v}-\mathbf{w}$. Thus the transport theorem can be written in the standard control-volume form:
 \begin{equation}
-\mathbf{w}\cdot\hat{\mathbf{n}} = \mathbf{v}\cdot\hat{\mathbf{n}} + (\mathbf{w} - \mathbf{v})\cdot\hat{\mathbf{n}}.
+\mathbf{v}\cdot\hat{\mathbf{n}}-\mathbf{w}\cdot\hat{\mathbf{n}}=(\mathbf{v}-\mathbf{w})\cdot\hat{\mathbf{n}}.
 \end{equation}
 
 \textbf{Step 4: Apply the divergence theorem to the surface integral.}
@@ -55,13 +55,13 @@ For a fixed control volume ($\mathbf{w} = \mathbf{0}$), the surface integral bec
 
 \textbf{Step 5: Combine and write the general result.}
 
-Combining the volume derivative and the flux:
+For a fixed control volume, $\mathbf{w}=\mathbf{0}$, this reduces to the familiar form. For a general moving control volume, combining the Leibniz rule with the relative flux gives:
 \begin{equation}
-\frac{d}{dt}\int_{V(t)} \rho\phi\,dV = \int_{V(t)} \left[\frac{\partial(\rho\phi)}{\partial t} + \nabla\cdot(\rho\phi\,\mathbf{v})\right]dV.
+\frac{d}{dt}\int_{CV(t)} \rho\phi\,dV = \int_{CV(t)} \frac{\partial(\rho\phi)}{\partial t}\,dV + \int_{CS(t)} \rho\phi(\mathbf{v}-\mathbf{w})\cdot\hat{\mathbf{n}}\,dA.
 \end{equation}
 Since the control volume is arbitrary, the integrand must vanish, yielding the differential form. The integral form is the Reynolds transport theorem:
 \begin{equation}
-\boxed{\frac{d}{dt}\int_{CV} \rho\phi\,dV = \int_{CV} \frac{\partial(\rho\phi)}{\partial t}\,dV + \int_{CS} \rho\phi\,\mathbf{v}\cdot\hat{\mathbf{n}}\,dA.}
+\boxed{\frac{d}{dt}\int_{CV(t)} \rho\phi\,dV = \int_{CV(t)} \frac{\partial(\rho\phi)}{\partial t}\,dV + \int_{CS(t)} \rho\phi(\mathbf{v}-\mathbf{w})\cdot\hat{\mathbf{n}}\,dA.}
 \end{equation}
 Setting $\phi = 1$ gives the continuity equation; $\phi = \mathbf{v}$ gives the momentum equation; $\phi = e$ gives the energy equation.
 
@@ -141,4 +141,3 @@ A: The theorem still applies, but the surface integrals must be interpreted in t
 \item Batchelor, G.K., \textit{An Introduction to Fluid Dynamics} (Cambridge University Press, 1967), Chapter 3.
 \item Munson, B.R., Okiishi, T.H. and Huebsch, W.W., \textit{Fundamentals of Fluid Mechanics}, 7th ed. (Wiley, 2012), Chapter 5.
 \end{enumerate}
-

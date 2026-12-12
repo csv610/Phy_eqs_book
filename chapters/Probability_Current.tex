@@ -64,9 +64,12 @@ Using the identity $\psi^*\nabla^2\psi - \psi\nabla^2\psi^* = \nabla\cdot(\psi^*
 
 Comparing with the continuity equation $\partial\rho/\partial t + \nabla\cdot\mathbf{J} = 0$, we identify
 \begin{equation}
-\boxed{\mathbf{J} = \frac{\hbar}{2mi}\left(\psi^*\nabla\psi - \psi\nabla\psi^*\right) = \frac{1}{2m}\left[\psi^*\hat{\mathbf{p}}\psi - \psi\hat{\mathbf{p}}\psi^*\right].}
+\boxed{\mathbf{J} = \frac{\hbar}{2mi}\left(\psi^*\nabla\psi - \psi\nabla\psi^*\right) = \frac{1}{2m}\left[\psi^*\hat{\mathbf{p}}\psi + (\hat{\mathbf{p}}\psi)^*\psi\right].}
 \end{equation}
-This is the probability current density. It is real (since $\mathbf{J}^* = \mathbf{J}$), it is gauge-covariant, and it reduces to $\rho\,\mathbf{v}$ in the classical limit.
+This is the probability current density for a particle with no vector potential. It is real (since $\mathbf{J}^* = \mathbf{J}$) and reduces to $\rho\,\mathbf{v}$ in the classical limit. With electromagnetic coupling, the gauge-invariant physical current is:
+\begin{equation}
+\mathbf{J}=\frac{1}{2m}\left[\psi^*(-i\hbar\nabla-q\mathbf A)\psi+\psi\bigl((-i\hbar\nabla-q\mathbf A)\psi\bigr)^*\right].
+\end{equation}
 
 \section*{Characteristics of the Equation}
 
@@ -74,7 +77,7 @@ This is the probability current density. It is real (since $\mathbf{J}^* = \math
     \item $\mathbf{J}$ is a real vector field, ensuring physically meaningful probability flow.
     \item For a plane wave $\psi = e^{ikx}$, $\mathbf{J} = \frac{\hbar k}{m}|\psi|^2$, recovering the classical momentum density.
     \item The current vanishes for real-valued wavefunctions, reflecting stationary probability distributions.
-    \item The probability current is gauge-invariant for the probability flow itself, though the canonical momentum is not.
+    \item With electromagnetic coupling, the physical current is gauge invariant, although the canonical momentum is not.
 \end{itemize}
 \section*{Solution Methods}
 
@@ -144,4 +147,3 @@ A: For a charged particle, the electrical current density is $\mathbf{j} = q\mat
 \item Schiff, L.I., \textit{Quantum Mechanics}, 3rd ed. (McGraw-Hill, 1968), Chapter 1.
 \item Feynman, R.P., \textit{The Feynman Lectures on Physics}, Vol.\ III (Addison-Wesley, 1965), Chapter 11.
 \end{enumerate}
-

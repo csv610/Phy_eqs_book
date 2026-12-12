@@ -38,58 +38,30 @@ For paraxial rays (small angles), $\sin\theta \approx \theta$, so Snell's law be
 n_1\,\theta_1 = n_2\,\theta_2.
 \end{equation}
 
-\textbf{Step 2: Refraction at the First Surface.}
+\textbf{Step 2: Use the paraxial refraction formula.}
 
-The angle of incidence at the first surface (measured from the normal to the surface) is $\theta_1$. Using the paraxial approximation and the geometry of the curved surface, the angle of incidence is related to the object distance and height by:
-
+Use signed axial distances, positive to the right, and signed radii with the same convention. For refraction at a spherical surface, the paraxial form of Snell's law is
 \begin{equation}
-\theta_1 = \frac{h}{d_o} + \frac{h}{R_1},
+\frac{n_2}{s'}-\frac{n_1}{s}=\frac{n_2-n_1}{R}.
+\end{equation}
+For the first surface, $n_1=1$, $n_2=n$, and the object distance is $s=-d_o$:
+\begin{equation}
+\frac{n}{s_1'}+\frac{1}{d_o}=\frac{n-1}{R_1}. \tag{1}
 \end{equation}
 
-where the first term is the angle the incident ray makes with the axis and the second comes from the surface normal tilting by $h/R_1$ (for small $h$). After refraction, the angle with respect to the axis inside the lens is:
+\textbf{Step 3: Refraction at the second surface.}
 
+Because the lens is thin, the intermediate image distance $s_1'$ is measured from essentially the same plane as the second surface. Applying the same formula with $n_1=n$, $n_2=1$, $s=s_1'$, and final image distance $s'=d_i$ gives:
 \begin{equation}
-\theta_2 = \frac{h}{R_1} - \frac{h}{d_i'},
+\frac{1}{d_i}-\frac{n}{s_1'}=\frac{1-n}{R_2}. \tag{2}
 \end{equation}
 
-where $d_i'$ is an intermediate image distance. Applying Snell's law ($1 \cdot \theta_1 = n \cdot \theta_2$):
+\textbf{Step 4: Combine the two surfaces.}
+
+Adding (1) and (2) eliminates the intermediate image:
 
 \begin{equation}
-\frac{h}{d_o} + \frac{h}{R_1} = n\left(\frac{h}{R_1} - \frac{h}{d_i'}\right).
-\end{equation}
-
-Dividing by $h$:
-
-\begin{equation}
-\frac{1}{d_o} + \frac{1}{R_1} = \frac{n}{R_1} - \frac{n}{d_i'}. \tag{1}
-\end{equation}
-
-\textbf{Step 3: Refraction at the Second Surface.}
-
-The ray now strikes the second surface at height approximately $h$ (thin lens: no lateral displacement). The surface has radius $R_2$ and the ray passes from glass ($n$) to air ($1$). By an analogous geometric argument:
-
-\begin{equation}
-\frac{n}{d_i'} + \frac{n}{R_2} = \frac{1}{d_i} + \frac{1}{R_2},
-\end{equation}
-
-which gives:
-
-\begin{equation}
-\frac{n}{d_i'} = \frac{1}{d_i} - \frac{n}{R_2} + \frac{1}{R_2} = \frac{1}{d_i} + \frac{1-n}{R_2}. \tag{2}
-\end{equation}
-
-\textbf{Step 4: Combining the Two Equations.}
-
-Substitute equation (2) into equation (1):
-
-\begin{equation}
-\frac{1}{d_o} + \frac{1}{R_1} = \frac{n}{R_1} - \frac{1}{d_i} - \frac{1-n}{R_2}.
-\end{equation}
-
-Rearranging:
-
-\begin{equation}
-\frac{1}{d_o} + \frac{1}{d_i} = \frac{n-1}{R_1} - \frac{1-n}{R_2} = (n-1)\left(\frac{1}{R_1} - \frac{1}{R_2}\right).
+\frac{1}{d_o} + \frac{1}{d_i} = \frac{n-1}{R_1} + \frac{1-n}{R_2} = (n-1)\left(\frac{1}{R_1} - \frac{1}{R_2}\right).
 \end{equation}
 
 \textbf{Step 5: The Thin Lens Equation.}
@@ -169,4 +141,3 @@ The same mathematics appears in: radio antennas (parabolic dishes focus electrom
 \item Klein, M.V. and Furtak, T.E., \textit{Optics}, 2nd ed. (Wiley, 1986), Chapter 4.
 \item Smith, W.J., \textit{Modern Optical Engineering}, 4th ed. (McGraw-Hill, 2008), Chapters 2--3.
 \end{enumerate}
-

@@ -2,14 +2,14 @@
 
 \section*{Introduction}
 
-Drop a pellet of food coloring into still water. The dye does not spread instantly---it forms a concentrated blob that gradually expands and dilutes until the color is uniform. The diffusion equation describes exactly how fast this spreading happens. The thermal diffusivity $\alpha$ is a material property measuring spreading speed: metals have high $\alpha$ (heat spreads quickly), wood has low $\alpha$. The equation says the rate of spreading at any point is proportional to the ``curvature'' of the temperature profile there.
+Drop a pellet of food coloring into still water. The dye does not spread instantly---it forms a concentrated blob that gradually expands and dilutes until the color is uniform. The mass-diffusion equation describes this spreading. A mathematically identical heat equation uses the thermal diffusivity $\alpha$; mass diffusion instead uses the diffusion coefficient $D$.
 
 
-The diffusion equation for temperature $T$ (or concentration) is:
+For a concentration field $C$, the diffusion equation is:
 \[
-\frac{\partial T}{\partial t} = \alpha \nabla^2 T
+\frac{\partial C}{\partial t} = D \nabla^2 C
 \]
-where $\alpha = k/(\rho c_p)$ is the thermal diffusivity ($k$ = thermal conductivity, $\rho$ = density, $c_p$ = specific heat).
+where $D$ is the mass-diffusion coefficient. For heat conduction, replace $C,D$ by $T,\alpha$ with $\alpha=k/(\rho c)$.
 
 \section*{Fundamental Equations Used}
 
@@ -17,7 +17,7 @@ The derivation starts from Fourier's law of heat conduction together with conser
 
 \section*{Assumptions}
 
-\textbf{Assumptions:} The medium is homogeneous and isotropic (constant $\alpha$). The diffusion coefficient does not depend on concentration or temperature. The process is driven by random molecular motion (Fick's law).
+\textbf{Assumptions:} The medium is homogeneous and isotropic (constant $D$). The diffusion coefficient does not depend on concentration or temperature. The process is driven by random molecular motion (Fick's law).
 
 
 \textbf{Limitations:} Fails at very short times (hyperbolic heat conduction models needed). Breaks down in heterogeneous media. Does not apply to ballistic transport (molecules traveling without collisions).
@@ -25,49 +25,49 @@ The derivation starts from Fourier's law of heat conduction together with conser
 
 \section*{Mathematical Derivation}
 
-\textbf{Step 1: State Fourier's law of heat conduction.}
+\textbf{Step 1: State the constitutive flux law.}
 
-The heat flux vector $\mathbf{q}$ (energy per unit area per unit time) is proportional to the negative temperature gradient:
+For heat, the energy flux vector $\mathbf{q}$ is proportional to the negative temperature gradient:
 \begin{equation}
 \mathbf{q} = -k\,\nabla T
 \end{equation}
 where $k$ is the thermal conductivity. The negative sign ensures heat flows from hot to cold. This is a phenomenological law, valid for a wide range of materials.
 
-\textbf{Step 2: Apply conservation of energy.}
+\textbf{Step 2: Apply conservation of energy (thermal form).}
 
 Consider a fixed volume $V$ with boundary $S$. The rate of decrease of thermal energy inside $V$ equals the net outward heat flux through $S$ (assuming no internal heat generation):
 \begin{equation}
--\frac{\partial}{\partial t}\iiint_V \rho c_p T\, dV = \iint_S \mathbf{q} \cdot d\mathbf{S}
+-\frac{\partial}{\partial t}\iiint_V \rho c T\, dV = \iint_S \mathbf{q} \cdot d\mathbf{S}
 \end{equation}
-where $\rho$ is the density and $c_p$ is the specific heat capacity at constant pressure.
+where $\rho$ is the density and $c$ is the appropriate specific heat capacity.
 
 \textbf{Step 3: Apply the divergence theorem.}
 
 Convert the surface integral to a volume integral:
 \begin{equation}
--\iiint_V \rho c_p \frac{\partial T}{\partial t}\, dV = \iiint_V \nabla \cdot \mathbf{q}\, dV
+-\iiint_V \rho c \frac{\partial T}{\partial t}\, dV = \iiint_V \nabla \cdot \mathbf{q}\, dV
 \end{equation}
 Since $V$ is arbitrary, the integrands must satisfy:
 \begin{equation}
-\rho c_p \frac{\partial T}{\partial t} = -\nabla \cdot \mathbf{q}
+\rho c \frac{\partial T}{\partial t} = -\nabla \cdot \mathbf{q}
 \end{equation}
 
 \textbf{Step 4: Substitute Fourier's law.}
 
 Replacing $\mathbf{q} = -k\nabla T$:
 \begin{equation}
-\rho c_p \frac{\partial T}{\partial t} = \nabla \cdot (k\,\nabla T)
+\rho c \frac{\partial T}{\partial t} = \nabla \cdot (k\,\nabla T)
 \end{equation}
 For a homogeneous, isotropic medium with constant $k$, this simplifies to:
 \begin{equation}
-\rho c_p \frac{\partial T}{\partial t} = k\,\nabla^2 T
+\rho c \frac{\partial T}{\partial t} = k\,\nabla^2 T
 \end{equation}
 
 \textbf{Step 5: Introduce thermal diffusivity.}
 
 Define the thermal diffusivity:
 \begin{equation}
-\alpha = \frac{k}{\rho c_p}
+\alpha = \frac{k}{\rho c}
 \end{equation}
 This material property (units of m$^2$/s) measures how rapidly heat spreads. High $\alpha$ (metals) means fast diffusion; low $\alpha$ (wood) means slow diffusion. The equation becomes:
 \begin{equation}
@@ -76,7 +76,7 @@ This material property (units of m$^2$/s) measures how rapidly heat spreads. Hig
 
 \textbf{Step 6: Verify dimensions and identify structure.}
 
-The left side has units of K/s. The right side has units of (m$^2$/s)$\times$(K/m$^2$) = K/s, confirming dimensional consistency. The equation is first-order in time and second-order in space---parabolic, not hyperbolic. This parabolic structure means disturbances propagate infinitely fast (the Green's function is a Gaussian extending to infinity), which is physically unrealistic at very short times but an excellent approximation at macroscopic scales. For mass diffusion (Fick's law), replace $T$ by concentration $C$, $k$ by $D\rho$, and $\alpha$ by $D$ (the diffusion coefficient).
+The left side has units of K/s. The right side has units of (m$^2$/s)$\times$(K/m$^2$) = K/s. For mass diffusion, Fick's law is $\mathbf j=-D\nabla C$ and conservation of particles gives $\partial C/\partial t=D\nabla^2C$ directly. Thus heat and mass diffusion share the same PDE but have different physical coefficients.
 
 \section*{Characteristics of the Equation}
 
@@ -172,4 +172,3 @@ A: The Schr\"odinger equation $i\hbar \partial_t \psi = -\frac{\hbar^2}{2m}\nabl
 \item Einstein, A., ``\"Uber die von der molekularkinetischen Theorie der W\"arme geforderte Bewegung von in ruhenden Fl\"ussigkeiten suspendierten Teilchen,'' \textit{Annalen der Physik} 322, 549--560 (1905).
 \item Incropera, F.P., DeWitt, D.P., Bergman, T.L., and Lavine, A.S., \textit{Fundamentals of Heat and Mass Transfer}, 8th ed. (Wiley, 2013), Chapter 2.
 \end{enumerate}
-
